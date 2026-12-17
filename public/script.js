@@ -27,6 +27,14 @@
   $$('#navLinks a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
   addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));
 
+  /* Back to top (logo + footer arrow): scroll in JS so repeat clicks work in every browser and "#top" stays out of the URL */
+  $$('a[href="#top"]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    setMenu(false);
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    history.replaceState(null, '', location.pathname + location.search);
+  }));
+
   /* Active nav link by section in view */
   const links = new Map($$('#navLinks a[href^="#"]').map((a) => [a.getAttribute('href').slice(1), a]));
   const spy = new IntersectionObserver((entries) => {
